@@ -214,18 +214,21 @@ L'application est en ligne : https://whatsyourkitty.bike2fest.ch
 Hébergement : Infomaniak (hébergement Web PHP 8.4 et base MariaDB dédiée).
 Projet réalisé dans le cadre des études à la HEIG-VD (cours ProgServ2).
 
-1. Créer un site PHP sur l'hébergement Infomaniak (Manager → Web & Domaines →
-   ajouter un site).
-2. Créer la base de données `4y02q2_kitty` (Manager → Bases de données).
-3. Créer un utilisateur de base avec droits de lecture et d'écriture sur cette
-   base uniquement.
-4. Importer `sql/whatsurkitty_mpd.sql` dans la base avec phpMyAdmin (depuis la
-   base, onglet Importer).
-5. Téléverser le contenu de `src/public/` dans le dossier du site avec Web FTP.
-6. Créer sur le serveur un fichier `config.php` à partir de
-   `config.example.php`, avec l'hôte `4y02q2.myd.infomaniak.com`, le nom de la
-   base, l'utilisateur et son mot de passe. Ce fichier n'est jamais versionné
-   (voir `.gitignore`).
+1. Avoir un hébergement Infomaniak de type « Hébergement Web » (PHP et MariaDB)
+   et une base de données (Manager → Web & Domaines → Bases de données). Notre
+   base s'appelle `4y02q2_kitty`.
+2. Dans phpMyAdmin (bouton « Connexion à phpMyAdmin »), importer
+   `sql/whatsurkitty_mpd.sql` pour créer les tables, puis importer les données
+   de `kitty` et `trait` exportées depuis la base locale.
+3. Avec le Web FTP d'Infomaniak, ouvrir le dossier du site
+   (`sites/whatsyourkitty.bike2fest.ch`) et y glisser le dossier `src/` en
+   entier.
+4. Dans `src/public/`, remplacer `config.php` par un fichier avec l'hôte
+   `4y02q2.myd.infomaniak.com`, le nom de la base, l'utilisateur et son mot de
+   passe (même format que `config.example.php`). Ce fichier n'est jamais
+   versionné (voir `.gitignore`).
+5. Remplacer le `index.php` à la racine du site par une redirection vers
+   `src/public/index.php`.
 
 ## Configuration locale
 
