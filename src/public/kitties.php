@@ -1,19 +1,13 @@
 <?php
 
 require_once __DIR__ . '/../autoload.php';
-
-// Validation : seules 'fr' et 'en' sont acceptées, tout le reste devient 'fr'
-const LANGUES_AUTORISEES = ['fr', 'en'];
-$langue = $_GET['lang'] ?? Kitty::LANGUE_PAR_DEFAUT;
-if (!in_array($langue, LANGUES_AUTORISEES, true)) {
-    $langue = Kitty::LANGUE_PAR_DEFAUT;
-}
+require_once __DIR__ . '/../i18n.php';
 
 $repository = new KittyRepository();
 $kitties = $repository->findAll();
 ?>
 <!DOCTYPE html>
-<html lang="<?= htmlspecialchars($langue) ?>">
+<html lang="<?= htmlspecialchars($lang) ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -22,20 +16,23 @@ $kitties = $repository->findAll();
 </head>
 
 <body>
-    <h1><?= htmlspecialchars($langue === 'en' ? 'All Kitties' : 'Toutes les Kitty') ?></h1>
+    <h1><?= htmlspecialchars($traductions['titre_kitties']) ?></h1>
 
-    <p>
-        <a href="?lang=fr">Français</a> |
-        <a href="?lang=en">English</a>
-    </p>
+    <form method="POST">
+        <select name="language">
+            <option value="fr" <?= $lang === 'fr' ? 'selected' : '' ?>>Français</option>
+            <option value="en" <?= $lang === 'en' ? 'selected' : '' ?>>English</option>
+        </select>
+        <button type="submit">OK</button>
+    </form>
 
     <?php if (empty($kitties)): ?>
-        <p><?= htmlspecialchars($langue === 'en' ? 'No Kitty found.' : 'Aucune Kitty trouvée.') ?></p>
+        <p><?= htmlspecialchars($traductions['aucune_kitty']) ?></p>
     <?php else: ?>
         <?php foreach ($kitties as $kitty): ?>
             <section>
-                <h2><?= htmlspecialchars($kitty->getNom($langue)) ?></h2>
-                <p><?= htmlspecialchars($kitty->getDescription($langue) ?? '') ?></p>
+                <h2><?= htmlspecialchars($kitty->getNom($lang)) ?></h2>
+                <p><?= htmlspecialchars($kitty->getDescription($lang) ?? '') ?></p>
             </section>
         <?php endforeach; ?>
     <?php endif; ?>
