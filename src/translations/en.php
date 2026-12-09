@@ -91,4 +91,8 @@ return [
     'supprimer_avertissement' => 'Warning: your account and all your results will be permanently deleted.',
     'bouton_supprimer'      => 'Permanently delete my account',
     'erreur_dernier_admin'  => 'You are the last administrator: your account cannot be deleted.',
+    'quiz_precedent' => 'Previous',
+    'quiz_suivant'   => 'Next',
+    'quiz_compteur'  => 'Question {n} of {total}',
+    'quiz_choisir'   => 'Pick an answer to continue.',
 ];

@@ -1,5 +1,7 @@
 <?php
 
+/** @var array $traductions */
+/** @var string $lang */
 require_once __DIR__ . '/../init.php';
 
 // Page réservée aux admins : sinon la page s'arrête ici
@@ -15,6 +17,7 @@ $utilisateurs = $repository->findAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($traductions['nav_admin']) ?> - What's Your Kitty ?</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
