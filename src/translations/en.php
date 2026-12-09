@@ -36,4 +36,42 @@ return [
     'admin_titre'    => 'List of users',
     'colonne_date'   => 'Registered on',
     'acces_refuse'   => 'Access denied',
+
+    // Quiz
+    'nav_quiz'         => 'Take the quiz',
+    'nav_historique'   => 'My history',
+    'quiz_titre'       => "What's Your Kitty?",
+    'quiz_intro'       => 'Answer all the questions to find out your Kitty!',
+    'quiz_bouton'      => 'Find my Kitty',
+    'quiz_incomplet'   => 'Please answer all the questions before submitting.',
+
+    // Result
+    'resultat_titre'        => 'Your result',
+    'resultat_tu_es'        => 'You are…',
+    'resultat_pourcentages' => 'Your personality in percentages',
+    'rejouer'               => 'Take the quiz again',
+
+    // History
+    'historique_titre' => 'My history',
+    'historique_vide'  => "You haven't taken the quiz yet.",
+    'colonne_quiz_date' => 'Date',
+    'colonne_kitty'    => 'Your Kitty',
+    'lien_voir'        => 'See the result',
+
+    // Home
+    'accueil_intro'        => 'Answer a few questions about your tastes and find out which Kitty you are!',
+    'accueil_bouton'       => 'Take the quiz',
+    'accueil_voir_kitties' => 'See all the Kitties',
+
+    // Sign up
+    'inscription_titre'    => 'Create an account',
+    'inscription_succes'   => 'Your account has been created!',
+    'label_confirmation'   => 'Confirm password:',
+    'bouton_inscription'   => 'Sign up',
+    'erreur_pseudo'        => 'The username must be between 2 and 50 characters.',
+    'erreur_email'         => 'The e-mail address is not valid.',
+    'erreur_mdp_taille'    => 'The password must be between 8 and 72 characters.',
+    'erreur_mdp_different' => 'The two passwords are not identical.',
+    'erreur_email_pris'    => 'This e-mail address is already used.',
+    'erreur_creation'      => 'Unable to create the account right now.',
 ];

@@ -38,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
+    <?php require __DIR__ . "/../menu.php"; ?>
     <h1><?= htmlspecialchars($traductions['connexion_titre']) ?></h1>
 
     <?php if ($erreur !== ''): ?>

@@ -36,4 +36,42 @@ return [
     'admin_titre'    => 'Liste des utilisateurs',
     'colonne_date'   => 'Inscrit le',
     'acces_refuse'   => 'Accès refusé',
+
+    // Quiz
+    'nav_quiz'         => 'Passer le quiz',
+    'nav_historique'   => 'Mon historique',
+    'quiz_titre'       => "What's Your Kitty ?",
+    'quiz_intro'       => 'Réponds à toutes les questions pour découvrir ta Kitty !',
+    'quiz_bouton'      => 'Découvrir ma Kitty',
+    'quiz_incomplet'   => 'Réponds à toutes les questions avant de valider.',
+
+    // Résultat
+    'resultat_titre'        => 'Ton résultat',
+    'resultat_tu_es'        => 'Tu es…',
+    'resultat_pourcentages' => 'Ta personnalité en pourcentages',
+    'rejouer'               => 'Refaire le quiz',
+
+    // Historique
+    'historique_titre' => 'Mon historique',
+    'historique_vide'  => "Tu n'as pas encore passé le quiz.",
+    'colonne_quiz_date' => 'Date',
+    'colonne_kitty'    => 'Ta Kitty',
+    'lien_voir'        => 'Voir le résultat',
+
+    // Accueil
+    'accueil_intro'        => 'Réponds à quelques questions sur tes goûts et découvre quelle Kitty tu es !',
+    'accueil_bouton'       => 'Passer le quiz',
+    'accueil_voir_kitties' => 'Voir toutes les Kitty',
+
+    // Inscription
+    'inscription_titre'    => 'Créer un compte',
+    'inscription_succes'   => 'Ton compte a bien été créé !',
+    'label_confirmation'   => 'Confirmer le mot de passe :',
+    'bouton_inscription'   => "S'inscrire",
+    'erreur_pseudo'        => 'Le pseudo doit faire entre 2 et 50 caractères.',
+    'erreur_email'         => "L'adresse e-mail n'est pas valide.",
+    'erreur_mdp_taille'    => 'Le mot de passe doit faire entre 8 et 72 caractères.',
+    'erreur_mdp_different' => 'Les deux mots de passe ne sont pas identiques.',
+    'erreur_email_pris'    => 'Cette adresse e-mail est déjà utilisée.',
+    'erreur_creation'      => 'Impossible de créer le compte pour le moment.',
 ];

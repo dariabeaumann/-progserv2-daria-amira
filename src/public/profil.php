@@ -17,6 +17,7 @@ $utilisateur = Auth::utilisateur();
 </head>
 
 <body>
+    <?php require __DIR__ . "/../menu.php"; ?>
     <h1><?= htmlspecialchars($traductions['profil_titre']) ?></h1>
 
     <p><?= htmlspecialchars($traductions['profil_bonjour']) ?> <?= htmlspecialchars($utilisateur->getPseudo()) ?> !</p>
@@ -34,6 +35,9 @@ $utilisateur = Auth::utilisateur();
     <?php if ($utilisateur->estAdmin()): ?>
         <p><a href="admin.php"><?= htmlspecialchars($traductions['nav_admin']) ?></a></p>
     <?php endif; ?>
+
+    <p><a href="quiz.php"><?= htmlspecialchars($traductions['nav_quiz']) ?></a></p>
+    <p><a href="historique.php"><?= htmlspecialchars($traductions['nav_historique']) ?></a></p>
 
     <form action="deconnexion.php" method="POST">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(Csrf::token()) ?>">

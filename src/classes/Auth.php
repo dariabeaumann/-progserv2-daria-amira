@@ -37,8 +37,9 @@ class Auth {
         self::exigerConnexion();
 
         if (!self::utilisateur()->estAdmin()) {
+            global $traductions;
             http_response_code(403);
-            echo 'Accès refusé';
+            echo htmlspecialchars($traductions['acces_refuse']);
             exit;
         }
     }
