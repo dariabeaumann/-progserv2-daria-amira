@@ -91,4 +91,8 @@ return [
     'supprimer_avertissement' => 'Attention : ton compte et tous tes résultats seront supprimés définitivement.',
     'bouton_supprimer'      => 'Supprimer définitivement mon compte',
     'erreur_dernier_admin'  => 'Tu es le dernier administrateur : ton compte ne peut pas être supprimé.',
+    'quiz_precedent' => 'Précédent',
+    'quiz_suivant'   => 'Suivant',
+    'quiz_compteur'  => 'Question {n} sur {total}',
+    'quiz_choisir'   => 'Choisis une réponse pour continuer.',
 ];

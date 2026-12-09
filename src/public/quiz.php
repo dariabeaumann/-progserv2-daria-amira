@@ -57,6 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($traductions['quiz_titre']) ?> - What's Your Kitty ?</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -68,21 +69,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p><strong><?= htmlspecialchars($erreur) ?></strong></p>
     <?php endif; ?>
 
-    <form method="POST">
+    <form method="POST" id="quiz-form"
+        data-compteur="<?= htmlspecialchars($traductions['quiz_compteur']) ?>"
+        data-erreur="<?= htmlspecialchars($traductions['quiz_choisir']) ?>">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(Csrf::token()) ?>">
+
+        <p id="compteur" hidden></p>
+        <progress id="progression" max="<?= count($questions) ?>" value="1" hidden></progress>
 
         <?php foreach ($questions as $question): ?>
             <fieldset>
-                <legend><?= htmlspecialchars((string) $question->getOrdre()) ?>. <?= htmlspecialchars($question->getTexte($lang)) ?></legend>
+                <legend><?= htmlspecialchars($question->getTexte($lang)) ?></legend>
 
                 <?php foreach ($question->getReponses() as $reponse): ?>
                     <p>
                         <label>
                             <input type="radio"
-                                   name="reponse[<?= htmlspecialchars((string) $question->getId()) ?>]"
-                                   value="<?= htmlspecialchars((string) $reponse->getId()) ?>"
-                                   <?= ((int) ($envoyees[$question->getId()] ?? 0)) === $reponse->getId() ? 'checked' : '' ?>
-                                   required>
+                                name="reponse[<?= htmlspecialchars((string) $question->getId()) ?>]"
+                                value="<?= htmlspecialchars((string) $reponse->getId()) ?>"
+                                <?= ((int) ($envoyees[$question->getId()] ?? 0)) === $reponse->getId() ? 'checked' : '' ?>>
                             <?= htmlspecialchars($reponse->getTexte($lang)) ?>
                         </label>
                     </p>
@@ -90,8 +95,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </fieldset>
         <?php endforeach; ?>
 
-        <button type="submit"><?= htmlspecialchars($traductions['quiz_bouton']) ?></button>
+        <p id="message-choix" hidden></p>
+
+        <button type="button" id="btn-precedent" class="bouton-clair" hidden><?= htmlspecialchars($traductions['quiz_precedent']) ?></button>
+        <button type="button" id="btn-suivant" hidden><?= htmlspecialchars($traductions['quiz_suivant']) ?></button>
+        <button type="submit" id="btn-valider"><?= htmlspecialchars($traductions['quiz_bouton']) ?></button>
     </form>
+
+    <script src="quiz.js"></script>
 
     <p><a href="profil.php"><?= htmlspecialchars($traductions['nav_profil']) ?></a></p>
 </body>

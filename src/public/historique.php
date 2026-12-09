@@ -21,6 +21,7 @@ foreach ((new KittyRepository())->findAll() as $kitty) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($traductions['historique_titre']) ?> - What's Your Kitty ?</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>

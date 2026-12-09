@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap');
+
+/* ===== Couleurs du site (modifie-les ici pour tout changer d'un coup) ===== */
+:root {
+    --fond: #fff1f6;
+    --rose: #e58ab0;
+    --rose-fonce: #c75a89;
+    --rose-clair: #fde0ea;
+    --jaune: #fff3c4;
+    --jaune-clair: #fffae8;
+    --texte: #4a3040;
+    --blanc: #ffffff;
+    --bordure: #f7cfdf;
+}
+
+/* ===== Base ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    max-width: 1100px;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin: 32px 0 16px;
+    display: inline-block;
+    /* surligneur jaune sous le titre */
+    background: linear-gradient(transparent 62%, var(--jaune) 62%);
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--rose-fonce);
+    margin: 0 0 10px;
+}
+
+a {
+    color: var(--rose-fonce);
+    font-weight: 600;
+}
+
+hr {
+    border: none;
+    border-top: 2px dashed var(--bordure);
+    margin: 0 0 20px;
+}
+
+/* ===== Menu ===== */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    padding: 16px 0 8px;
+}
+
+nav .logo {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--rose-fonce);
+    margin-right: 6px;
+}
+
+nav a {
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: var(--texte);
+}
+
+nav a:hover {
+    background: var(--jaune);
+}
+
+nav form {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+nav .langue {
+    margin-left: auto;
+}
+
+/* bouton "Se déconnecter" du menu en jaune beurre */
+nav button {
+    background: var(--jaune);
+    color: var(--texte);
+}
+
+nav button:hover {
+    background: #ffe9a0;
+}
+
+/* ===== Boutons et formulaires ===== */
+button {
+    font-family: inherit;
+    font-weight: 700;
+    background: var(--rose);
+    color: var(--blanc);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--rose-fonce);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    font-family: inherit;
+    padding: 10px 14px;
+    border: 2px solid var(--bordure);
+    border-radius: 14px;
+    background: var(--blanc);
+    color: var(--texte);
+    width: 100%;
+    max-width: 380px;
+}
+
+nav select {
+    width: auto;
+    padding: 6px 10px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--rose);
+    background: var(--jaune-clair);
+}
+
+form label {
+    font-weight: 600;
+}
+
+/* ===== Cartes (chaque section) ===== */
+section {
+    background: var(--blanc);
+    border: 2px solid var(--bordure);
+    border-left: 10px solid var(--jaune);
+    border-radius: 24px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(229, 138, 176, 0.15);
+}
+
+section h2 {
+    margin-top: 0;
+}
+
+/* ===== Quiz ===== */
+fieldset {
+    background: var(--blanc);
+    border: 2px solid var(--bordure);
+    border-radius: 24px;
+    padding: 16px 24px;
+    margin: 0 0 20px;
+}
+
+legend {
+    font-weight: 800;
+    padding: 4px 14px;
+    background: var(--jaune);
+    border-radius: 999px;
+    color: var(--texte);
+}
+
+fieldset p {
+    margin: 8px 0;
+}
+
+fieldset label {
+    display: block;
+    padding: 10px 14px;
+    border: 2px solid var(--bordure);
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+fieldset label:hover {
+    background: var(--rose-clair);
+}
+
+/* la réponse choisie passe en jaune beurre */
+fieldset label:has(input:checked) {
+    background: var(--jaune);
+    border-color: var(--rose);
+}
+
+fieldset input[type="radio"] {
+    accent-color: var(--rose-fonce);
+    margin-right: 8px;
+}
+
+/* ===== Barres de pourcentage ===== */
+progress {
+    width: 100%;
+    max-width: 420px;
+    height: 16px;
+    border: none;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--rose-clair);
+}
+
+progress::-webkit-progress-bar {
+    background: var(--rose-clair);
+    border-radius: 999px;
+}
+
+progress::-webkit-progress-value {
+    background: linear-gradient(90deg, var(--rose), var(--jaune));
+    border-radius: 999px;
+}
+
+progress::-moz-progress-bar {
+    background: var(--rose);
+    border-radius: 999px;
+}
+
+/* ===== Tableaux ===== */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: var(--blanc);
+    border-radius: 16px;
+    overflow: hidden;
+    border-style: hidden;
+    box-shadow: 0 0 0 2px var(--bordure);
+}
+
+th {
+    background: var(--jaune);
+    text-align: left;
+}
+
+th,
+td {
+    padding: 10px 14px;
+    border: 1px solid var(--bordure);
+}
+
+/* ===== Liens en forme de bouton ===== */
+.bouton,
+.bouton-clair {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 800;
+    margin: 0 10px 10px 0;
+}
+
+.bouton {
+    background: var(--rose);
+    color: var(--blanc);
+    box-shadow: 0 6px 16px rgba(229, 138, 176, 0.45);
+}
+
+.bouton:hover {
+    background: var(--rose-fonce);
+}
+
+.bouton-clair {
+    background: var(--blanc);
+    color: var(--rose-fonce);
+    border: 2px solid var(--bordure);
+}
+
+.bouton-clair:hover {
+    background: var(--jaune);
+}
+
+/* Quiz : une question à la fois */
+.pas-a-pas fieldset {
+    display: none;
+}
+
+.pas-a-pas fieldset.active {
+    display: block;
+}
+
+#compteur {
+    text-align: center;
+    font-weight: 700;
+    color: var(--rose-fonce);
+    margin-bottom: 6px;
+}
+
+#progression {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#message-choix {
+    color: var(--rose-fonce);
+    font-weight: 700;
+}
