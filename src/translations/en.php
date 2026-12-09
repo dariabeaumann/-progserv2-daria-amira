@@ -74,4 +74,21 @@ return [
     'erreur_mdp_different' => 'The two passwords are not identical.',
     'erreur_email_pris'    => 'This e-mail address is already used.',
     'erreur_creation'      => 'Unable to create the account right now.',
+
+    // Edit profile
+    'nav_modifier_profil'   => 'Edit my profile',
+    'modifier_titre'        => 'Edit my profile',
+    'modifier_infos'        => 'My information',
+    'bouton_enregistrer'    => 'Save',
+    'profil_modifie'        => 'Your profile has been updated.',
+    'mdp_titre'             => 'Change my password',
+    'label_mdp_actuel'      => 'Current password:',
+    'label_mdp_nouveau'     => 'New password:',
+    'bouton_changer_mdp'    => 'Change password',
+    'mdp_modifie'           => 'Your password has been changed.',
+    'erreur_mdp_actuel'     => 'The current password is wrong.',
+    'supprimer_titre'       => 'Delete my account',
+    'supprimer_avertissement' => 'Warning: your account and all your results will be permanently deleted.',
+    'bouton_supprimer'      => 'Permanently delete my account',
+    'erreur_dernier_admin'  => 'You are the last administrator: your account cannot be deleted.',
 ];
