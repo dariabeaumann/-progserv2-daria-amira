@@ -74,4 +74,21 @@ return [
     'erreur_mdp_different' => 'Les deux mots de passe ne sont pas identiques.',
     'erreur_email_pris'    => 'Cette adresse e-mail est déjà utilisée.',
     'erreur_creation'      => 'Impossible de créer le compte pour le moment.',
+
+    // Modifier le profil
+    'nav_modifier_profil'   => 'Modifier mon profil',
+    'modifier_titre'        => 'Modifier mon profil',
+    'modifier_infos'        => 'Mes informations',
+    'bouton_enregistrer'    => 'Enregistrer',
+    'profil_modifie'        => 'Ton profil a bien été modifié.',
+    'mdp_titre'             => 'Changer mon mot de passe',
+    'label_mdp_actuel'      => 'Mot de passe actuel :',
+    'label_mdp_nouveau'     => 'Nouveau mot de passe :',
+    'bouton_changer_mdp'    => 'Changer le mot de passe',
+    'mdp_modifie'           => 'Ton mot de passe a bien été changé.',
+    'erreur_mdp_actuel'     => 'Le mot de passe actuel est incorrect.',
+    'supprimer_titre'       => 'Supprimer mon compte',
+    'supprimer_avertissement' => 'Attention : ton compte et tous tes résultats seront supprimés définitivement.',
+    'bouton_supprimer'      => 'Supprimer définitivement mon compte',
+    'erreur_dernier_admin'  => 'Tu es le dernier administrateur : ton compte ne peut pas être supprimé.',
 ];

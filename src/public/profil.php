@@ -36,6 +36,7 @@ $utilisateur = Auth::utilisateur();
         <p><a href="admin.php"><?= htmlspecialchars($traductions['nav_admin']) ?></a></p>
     <?php endif; ?>
 
+    <p><a href="profil_modifier.php"><?= htmlspecialchars($traductions['nav_modifier_profil']) ?></a></p>
     <p><a href="quiz.php"><?= htmlspecialchars($traductions['nav_quiz']) ?></a></p>
     <p><a href="historique.php"><?= htmlspecialchars($traductions['nav_historique']) ?></a></p>
 
