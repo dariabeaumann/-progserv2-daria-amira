@@ -1,7 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../autoload.php';
-require_once __DIR__ . '/../i18n.php';
+require_once __DIR__ . '/../init.php';
 
 $repository = new KittyRepository();
 $kitties = $repository->findAll();
@@ -16,15 +15,8 @@ $kitties = $repository->findAll();
 </head>
 
 <body>
+    <?php require __DIR__ . "/../menu.php"; ?>
     <h1><?= htmlspecialchars($traductions['titre_kitties']) ?></h1>
-
-    <form method="POST">
-        <select name="language">
-            <option value="fr" <?= $lang === 'fr' ? 'selected' : '' ?>>Français</option>
-            <option value="en" <?= $lang === 'en' ? 'selected' : '' ?>>English</option>
-        </select>
-        <button type="submit">OK</button>
-    </form>
 
     <?php if (empty($kitties)): ?>
         <p><?= htmlspecialchars($traductions['aucune_kitty']) ?></p>

@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['language'])) {
     if (in_array($_POST['language'], LANGUES_AUTORISEES, true)) {
         setcookie(COOKIE_NAME, $_POST['language'], time() + COOKIE_DURATION);
     }
-    header('Location: ' . $_SERVER['SCRIPT_NAME']);
+    header('Location: ' . $_SERVER['REQUEST_URI']);
     exit;
 }
 

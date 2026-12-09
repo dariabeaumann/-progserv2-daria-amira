@@ -18,6 +18,7 @@ $utilisateurs = $repository->findAll();
 </head>
 
 <body>
+    <?php require __DIR__ . "/../menu.php"; ?>
     <h1><?= htmlspecialchars($traductions['admin_titre']) ?></h1>
 
     <table border="1" cellpadding="6">

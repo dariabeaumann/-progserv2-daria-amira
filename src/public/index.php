@@ -1,12 +1,9 @@
 <?php
 
-require_once __DIR__ . '/../autoload.php';
-
-$repository = new TraitRepository();
-$traits = $repository->findAll();
+require_once __DIR__ . '/../init.php';
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($lang) ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -15,30 +12,13 @@ $traits = $repository->findAll();
 </head>
 
 <body>
+    <?php require __DIR__ . '/../menu.php'; ?>
+
     <h1>What's Your Kitty ?</h1>
+    <p><?= htmlspecialchars($traductions['accueil_intro']) ?></p>
 
-    <h2>Les traits de personnalité</h2>
-
-    <?php if (empty($traits)): ?>
-        <p>Aucun trait trouvé.</p>
-    <?php else: ?>
-        <table border="1" cellpadding="6">
-            <tr>
-                <th>ID</th>
-                <th>Français</th>
-                <th>English</th>
-            </tr>
-            <?php foreach ($traits as $trait): ?>
-                <tr>
-                    <td><?= htmlspecialchars((string) $trait->getId()) ?></td>
-                    <td><?= htmlspecialchars($trait->getNom('fr')) ?></td>
-                    <td><?= htmlspecialchars($trait->getNom('en')) ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </table>
-    <?php endif; ?>
-
-    <p><a href="kitties.php">Voir toutes les Kitty</a></p>
+    <p><a href="quiz.php"><?= htmlspecialchars($traductions['accueil_bouton']) ?></a></p>
+    <p><a href="kitties.php"><?= htmlspecialchars($traductions['accueil_voir_kitties']) ?></a></p>
 </body>
 
 </html>

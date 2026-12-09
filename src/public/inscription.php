@@ -1,8 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../autoload.php';
-
-session_start();
+require_once __DIR__ . '/../init.php';
 
 // Règles de validation
 const PSEUDO_MIN = 2;
@@ -10,11 +8,6 @@ const PSEUDO_MAX = 50;
 const EMAIL_MAX = 100;
 const MOT_DE_PASSE_MIN = 8;
 const MOT_DE_PASSE_MAX = 72;
-
-// Jeton CSRF : prouve que le formulaire vient bien de notre site
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
 
 $erreurs = [];
 $pseudo = '';
@@ -29,24 +22,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $motDePasse = (string) ($_POST['mot_de_passe'] ?? '');
     $confirmation = (string) ($_POST['confirmation'] ?? '');
 
-    if (!hash_equals($_SESSION['csrf_token'], $jeton)) {
-        $erreurs[] = "Formulaire invalide. Recharge la page et réessaie.";
+    if (!Csrf::verifier($jeton)) {
+        $erreurs[] = $traductions['erreur_formulaire'];
     }
 
     if (mb_strlen($pseudo) < PSEUDO_MIN || mb_strlen($pseudo) > PSEUDO_MAX) {
-        $erreurs[] = "Le pseudo doit faire entre " . PSEUDO_MIN . " et " . PSEUDO_MAX . " caractères.";
+        $erreurs[] = $traductions['erreur_pseudo'];
     }
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > EMAIL_MAX) {
-        $erreurs[] = "L'adresse e-mail n'est pas valide.";
+        $erreurs[] = $traductions['erreur_email'];
     }
 
     if (strlen($motDePasse) < MOT_DE_PASSE_MIN || strlen($motDePasse) > MOT_DE_PASSE_MAX) {
-        $erreurs[] = "Le mot de passe doit faire entre " . MOT_DE_PASSE_MIN . " et " . MOT_DE_PASSE_MAX . " caractères.";
+        $erreurs[] = $traductions['erreur_mdp_taille'];
     }
 
     if ($motDePasse !== $confirmation) {
-        $erreurs[] = "Les deux mots de passe ne sont pas identiques.";
+        $erreurs[] = $traductions['erreur_mdp_different'];
     }
 
     // Si tout est valide, on enregistre
@@ -54,10 +47,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $repository = new UtilisateurRepository();
 
         if ($repository->emailExiste($email)) {
-            $erreurs[] = "Cette adresse e-mail est déjà utilisée.";
+            $erreurs[] = $traductions['erreur_email_pris'];
         } else {
             try {
-                // On crée l'objet Utilisateur (pas encore enregistré : id = 0 et date = '')
                 // Le mot de passe est haché ici, il n'est jamais enregistré en clair
                 $utilisateur = new Utilisateur(
                     0,
@@ -65,39 +57,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $email,
                     password_hash($motDePasse, PASSWORD_DEFAULT),
                     Utilisateur::ROLE_USER,
-                    'fr',
+                    $lang,
                     ''
                 );
 
-                // Le repository reçoit l'objet entier et l'enregistre
                 $repository->save($utilisateur);
 
                 $succes = true;
                 $pseudo = '';
                 $email = '';
-                // Nouveau jeton après chaque envoi réussi
-                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+                Csrf::renouveler();
             } catch (PDOException $e) {
-                $erreurs[] = "Impossible de créer le compte pour le moment.";
+                $erreurs[] = $traductions['erreur_creation'];
             }
         }
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($lang) ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription - What's Your Kitty ?</title>
+    <title><?= htmlspecialchars($traductions['inscription_titre']) ?> - What's Your Kitty ?</title>
 </head>
 
 <body>
-    <h1>Créer un compte</h1>
+    <?php require __DIR__ . '/../menu.php'; ?>
+
+    <h1><?= htmlspecialchars($traductions['inscription_titre']) ?></h1>
 
     <?php if ($succes): ?>
-        <p>Ton compte a bien été créé !</p>
+        <p><?= htmlspecialchars($traductions['inscription_succes']) ?>
+            <a href="connexion.php"><?= htmlspecialchars($traductions['nav_connexion']) ?></a></p>
     <?php endif; ?>
 
     <?php if (!empty($erreurs)): ?>
@@ -109,24 +102,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form action="inscription.php" method="POST">
-        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(Csrf::token()) ?>">
 
-        <label for="pseudo">Pseudo :</label><br>
+        <label for="pseudo"><?= htmlspecialchars($traductions['label_pseudo']) ?></label><br>
         <input type="text" id="pseudo" name="pseudo" value="<?= htmlspecialchars($pseudo) ?>" required><br><br>
 
-        <label for="email">E-mail :</label><br>
+        <label for="email"><?= htmlspecialchars($traductions['label_email']) ?></label><br>
         <input type="email" id="email" name="email" value="<?= htmlspecialchars($email) ?>" required><br><br>
 
-        <label for="mot_de_passe">Mot de passe :</label><br>
+        <label for="mot_de_passe"><?= htmlspecialchars($traductions['label_mdp']) ?></label><br>
         <input type="password" id="mot_de_passe" name="mot_de_passe" required><br><br>
 
-        <label for="confirmation">Confirmer le mot de passe :</label><br>
+        <label for="confirmation"><?= htmlspecialchars($traductions['label_confirmation']) ?></label><br>
         <input type="password" id="confirmation" name="confirmation" required><br><br>
 
-        <button type="submit">S'inscrire</button>
+        <button type="submit"><?= htmlspecialchars($traductions['bouton_inscription']) ?></button>
     </form>
-
-    <p><a href="index.php">Retour à l'accueil</a></p>
 </body>
 
 </html>
