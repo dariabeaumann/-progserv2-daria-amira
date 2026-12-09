@@ -1,5 +1,7 @@
 <?php
 
+/** @var array $traductions */
+/** @var string $lang */
 require_once __DIR__ . '/../init.php';
 ?>
 <!DOCTYPE html>

@@ -1,5 +1,7 @@
 <?php
 
+/** @var array $traductions */
+/** @var string $lang */
 // Menu commun à toutes les pages (à inclure juste après <body>)
 $utilisateurMenu = Auth::utilisateur();
 ?>
