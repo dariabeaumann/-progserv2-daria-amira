@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $mailer = new Mailer();
                 $mailer->envoyer(
                     $email,
-                    $traductions['mail_bienvenue_sujet'],
+                    sprintf($traductions['mail_bienvenue_sujet'], $pseudo),
                     sprintf($traductions['mail_bienvenue_texte'], $pseudo)
                 );
 

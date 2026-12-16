@@ -95,6 +95,6 @@ return [
     'quiz_suivant'   => 'Next',
     'quiz_compteur'  => 'Question {n} of {total}',
     'quiz_choisir'   => 'Pick an answer to continue.',
-    'mail_bienvenue_sujet' => "Welcome to What's Your Kitty ?",
-    'mail_bienvenue_texte' => "Hi %s,\n\nYour account has been created. You can now log in and find out which Kitty you are!\n\nSee you soon,\nWhat's Your Kitty ?",
+    'mail_bienvenue_sujet' => "Welcome %s, you are now a Kitty! 🎀",
+    'mail_bienvenue_texte' => "Hi %s! 🎀\n\nYour account is created: you are officially part of the Kitty family!\n\nAll that's left is to log in and take the quiz to find out which Kitty you are. Meow!\n\nSee you soon,\nWhat's Your Kitty ? 🐾",
 ];
