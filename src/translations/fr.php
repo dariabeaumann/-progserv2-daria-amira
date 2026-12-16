@@ -95,6 +95,6 @@ return [
     'quiz_suivant'   => 'Suivant',
     'quiz_compteur'  => 'Question {n} sur {total}',
     'quiz_choisir'   => 'Choisis une réponse pour continuer.',
-    'mail_bienvenue_sujet' => "Bienvenue sur What's Your Kitty ?",
-    'mail_bienvenue_texte' => "Coucou %s,\n\nTon compte a bien été créé. Tu peux maintenant te connecter et découvrir quelle Kitty tu es !\n\nÀ très vite,\nWhat's Your Kitty ?",
+    'mail_bienvenue_sujet' => "Bienvenue %s, tu es maintenant une Kitty ! 🎀",
+    'mail_bienvenue_texte' => "Coucou %s ! 🎀\n\nTon compte est créé : tu fais officiellement partie de la famille Kitty !\n\nIl ne te reste plus qu'à te connecter et à passer le quiz pour découvrir quelle Kitty tu es. Miaou !\n\nÀ très vite,\nWhat's Your Kitty ? 🐾",
 ];
