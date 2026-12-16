@@ -63,6 +63,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $repository->save($utilisateur);
 
+                // E-mail de bienvenue (si l'envoi échoue, le compte est quand même créé)
+                $mailer = new Mailer();
+                $mailer->envoyer(
+                    $email,
+                    $traductions['mail_bienvenue_sujet'],
+                    sprintf($traductions['mail_bienvenue_texte'], $pseudo)
+                );
+
                 $succes = true;
                 $pseudo = '';
                 $email = '';
@@ -91,7 +99,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <?php if ($succes): ?>
         <p><?= htmlspecialchars($traductions['inscription_succes']) ?>
-            <a href="connexion.php"><?= htmlspecialchars($traductions['nav_connexion']) ?></a></p>
+            <a href="connexion.php"><?= htmlspecialchars($traductions['nav_connexion']) ?></a>
+        </p>
     <?php endif; ?>
 
     <?php if (!empty($erreurs)): ?>
